@@ -1,10 +1,6 @@
 """
-Refactored anatomy-audited vertebral segmentation post-processing.
+ anatomy-audited vertebral segmentation post-processing.
 
-This edition keeps the original algorithm, numerical parameters, stage order,
-CT evidence criteria, QA measurements, rollback gates, file formats, and CLI
-behavior. Function names and source formatting have been reorganized for
-readability; the underlying processing operations are unchanged.
 """
 
 """anatomy-audited post-processing for
@@ -15,9 +11,8 @@ hard: scoliosis, collapsed discs, and ankylosis make them fragment labels,
 misplace whole levels, and paint one vertebra's bone with a neighbor's
 color, while the standing delete-only cleanup tools remove real bone and can
 
-never return a mislabeled process to its true owner. This file solves the
-problem by RECOLORING INSIDE AN ENVELOPE instead of deleting: the raw
-prediction is treated as the outer boundary and is never grown or erased,
+This file solves the problem by RECOLORING INSIDE AN ENVELOPE instead of deleting: 
+the raw prediction is treated as the outer boundary and is never grown or erased,
 the CT image is the only editor (HU valleys, bone corridors, and thickness
 waists justify every change), and each repair stage carries its own defect
 meter and reverts itself in full whenever it cannot prove improvement. Nine
