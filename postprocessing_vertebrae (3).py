@@ -5,6 +5,7 @@ ABSTRACT. Segmentation models label vertebrae well until the anatomy gets
 hard: scoliosis, collapsed discs, and ankylosis make them fragment labels,
 misplace whole levels, and paint one vertebra's bone with a neighbor's
 color, while the standing delete-only cleanup tools remove real bone and can
+
 never return a mislabeled process to its true owner. This file solves the
 problem by RECOLORING INSIDE AN ENVELOPE instead of deleting: the raw
 prediction is treated as the outer boundary and is never grown or erased,
